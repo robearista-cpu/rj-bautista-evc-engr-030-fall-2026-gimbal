@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-24",
+  "tests": [
+    "stationary noise at non-center position",
+    "rounding-boundary chatter",
+    "sustained one-degree movement",
+    "slow half-degree-per-second ramp",
+    "large step response under 100 ms",
+    "pan and extended tilt endpoints",
+    "recenter history reset",
+    "invalid, duplicate and stale samples",
+    "millis rollover",
+    "fractional mapping compatibility",
+    "brief threshold excursions rejected; sustained fine motion accepted"
+  ],
+  "host_test_passed": true,
+  "hardware_after_pending": false,
+  "parameters": {
+    "quiet_tau_ms": 200,
+    "moving_tau_ms": 35,
+    "hysteresis_nominal_deg": 0.9,
+    "fine_settle_ms": 100
+  },
+  "saved_settings_preserved": true,
+  "settings_readback": [
+    "SC1,1685572,241111,1,0,0,90,190,-90,90,270,90,90",
+    "HC1,1685620,241112,1,0,0,-1,3,5655,5461,7104,9330"
+  ],
+  "before": {
+    "frames": 401,
+    "duration_seconds": 20.01,
+    "tracking_continuously_active": true,
+    "pan": {
+      "min": 88.0,
+      "max": 92.0,
+      "changes": 215
+    },
+    "tilt": {
+      "min": 93.0,
+      "max": 95.0,
+      "changes": 56
+    },
+    "pan_pulse_us": {
+      "min": 1489.0,
+      "max": 1511.0,
+      "changes": 215
+    },
+    "tilt_pulse_us": {
+      "min": 1517.0,
+      "max": 1528.0,
+      "changes": 56
+    }
+  },
+  "after": {
+    "frames": 400,
+    "duration_seconds": 19.96,
+    "tracking_continuously_active": true,
+    "pan": {
+      "min": 90.0,
+      "max": 91.0,
+      "changes": 4
+    },
+    "tilt": {
+      "min": 90.0,
+      "max": 90.0,
+      "changes": 0
+    },
+    "pan_pulse_us": {
+      "min": 1500.0,
+      "max": 1506.0,
+      "changes": 4
+    },
+    "tilt_pulse_us": {
+      "min": 1500.0,
+      "max": 1500.0,
+      "changes": 0
+    }
+  },
+  "physical_shaft_motion_observed": false
+}

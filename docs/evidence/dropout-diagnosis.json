@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "observed_fault": "receiver brownout reset",
+  "evidence": [
+    [
+      29.307,
+      "E BOD: Brownout detector was triggered"
+    ],
+    [
+      30.443,
+      "Receiver boot; reset reason 9. Servo pulses OFF until explicit recenter/manual move."
+    ]
+  ],
+  "receiver_reboots": 1,
+  "headset_clock_resets_among_fresh_samples": 0,
+  "headset_bluetooth_reconnected": true,
+  "specific_power_component_not_identified": true,
+  "firmware_changed_for_this_diagnosis": false,
+  "tracking_left_disabled": true,
+  "source_log": "dropout-active-before.json"
+}

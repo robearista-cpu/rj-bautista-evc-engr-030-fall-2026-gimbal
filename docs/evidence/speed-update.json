@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-01",
+  "upload_verified": true,
+  "binary_sha256": "1659e96ec4b931c8061669354da54e8bb8780728e264a92cf43261fb6670c02c",
+  "speed_range": [
+    5,
+    100
+  ],
+  "default_speed": 35,
+  "saved_20_survived_restart": true,
+  "restored_default_during_test": 35,
+  "limits_before": [
+    "SC1,519657,1201001,1,0,-90,90,270,-80,95,260,82,95"
+  ],
+  "limits_after": [
+    "SC1,29842,1201008,1,0,-90,90,270,-80,95,260,90,95"
+  ],
+  "usb_released_samples": 21,
+  "ble_test": {
+    "replies": [
+      [
+        131089,
+        1201010,
+        1,
+        0,
+        35
+      ],
+      [
+        131270,
+        1201011,
+        2,
+        0,
+        35
+      ]
+    ],
+    "released_samples": 4,
+    "ok": true
+  },
+  "physical_servo_speed_measured": false,
+  "headset_firmware_changed": false
+}

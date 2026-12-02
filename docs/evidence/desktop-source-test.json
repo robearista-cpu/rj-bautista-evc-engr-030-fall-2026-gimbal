@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "checks": [
+    "speed save and receiver confirmation",
+    "manual button and receiver feedback",
+    "saved endpoint",
+    "five-pose calibration",
+    "recenter and tracking feedback",
+    "release pulses"
+  ],
+  "frozen": false
+}

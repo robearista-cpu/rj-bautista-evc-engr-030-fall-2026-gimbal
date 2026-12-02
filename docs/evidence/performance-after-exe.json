@@ -1,0 +1,24 @@
+{
+  "demo_only": true,
+  "frozen": true,
+  "window": "1280x830+52+52",
+  "telemetry_hz": 10,
+  "seconds": 8.015548200113699,
+  "presented_fps": 21.45829526638742,
+  "cpu_core_percent": 21.24776693346865,
+  "render_ms": {
+    "count": 172,
+    "mean": 6.4144692015509275,
+    "p95": 9.72110009752214,
+    "max": 19.251500023528934
+  },
+  "full_draw_ms": {
+    "count": 0
+  },
+  "heartbeat_ms": {
+    "count": 441,
+    "mean": 18.15752403614219,
+    "p95": 24.290099972859025,
+    "max": 35.60340008698404
+  }
+}

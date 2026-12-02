@@ -1,0 +1,40 @@
+Creation method: built-in image generation.
+Evidence: Firmware/PC_BLE_Servos/.build/dropout-active-before.json and dropout-diagnosis.json.
+This graphic reformats genuine log excerpts; it is not an original terminal screenshot.
+
+Create a polished, highly legible engineering presentation graphic, landscape 16:9, approximately 1920x1080 or larger. This is an educational graphic based on REAL recorded project logs, NOT a fabricated screenshot or a claim that the issue was fixed. White/off-white background, navy and teal palette, restrained amber/red emphasis. Flat vector-like layout, no photos, no mascots, no decorative circuit clutter, no gradients. Large crisp text readable on a classroom slide.
+
+Title at top: "FROM LOG TO DIAGNOSIS"
+Subtitle: "ESP32-C3 gimbal • November 30, 2026"
+
+Two columns:
+LEFT 58%: attractive dark navy terminal-style panel with a small title bar "Recorded diagnostic log" and subtle three window dots. Caption immediately underneath title bar, in clearly legible muted text: "Reformatted excerpt • elapsed seconds".
+Use monospaced log text, ample spacing, and deliberate wrapping; reproduce the following text EXACTLY and in this chronological order. The timestamp and source tags are added formatting; the messages are verbatim.
+[29.055 s] HEADSET
+Forward captured. Head tracking active.
+
+[29.307 s] RECEIVER
+E BOD: Brownout detector was triggered
+
+[30.443 s] RECEIVER
+Receiver boot; reset reason 9.
+Servo pulses OFF until explicit recenter/manual move.
+
+[33.187 s] HEADSET
+BLE connected; command and status channels ready.
+
+Highlight the Brownout error in an amber or pale red band without obscuring the text. Highlight reset reason 9 with a fine underline. Green or teal small source tag for HEADSET, white/blue tag for RECEIVER. Wrap the long servo pulses line neatly, never truncate it.
+
+RIGHT 38%: three vertically arranged readable explanation cards, visually numbered 1, 2, 3 and connected by a thin vertical teal line.
+Card 1 heading: "INTERPRET"
+Body: "The receiver detected low supply voltage and restarted."
+Card 2 heading: "VERIFY"
+Body: "Compared board timestamps: the headset stayed running. Bluetooth reconnected."
+Card 3 heading: "RESPOND"
+Body: "Kept tracking paused. Recommended checking the 5 V supply and separating servo power from USB power."
+
+Bottom full-width conclusion strip, pale amber background:
+"RESULT: Brownout identified; the power fault was not yet resolved."
+Smaller readable evidence note below: "Source: dropout-active-before.json • No voltage or current measurements were recorded."
+
+Keep typography precise. Make the contrast between actual log evidence and engineering interpretation clear. Do NOT add invented measured voltages, current values, a successful fix, changed code, or a claim that the brownout was eliminated. The graphic should be ready to insert into a student engineering presentation. All text must fit with generous margins.

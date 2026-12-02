@@ -1,0 +1,6 @@
+Recorded November 30, 2026; elapsed seconds. Selected messages; source tags reformatted.
+
+[29.055 s] HEADSET: Forward captured. Head tracking active.
+[29.307 s] RECEIVER: E BOD: Brownout detector was triggered
+[30.443 s] RECEIVER: Receiver boot; reset reason 9. Servo pulses OFF until explicit recenter/manual move.
+[33.187 s] HEADSET: BLE connected; command and status channels ready.

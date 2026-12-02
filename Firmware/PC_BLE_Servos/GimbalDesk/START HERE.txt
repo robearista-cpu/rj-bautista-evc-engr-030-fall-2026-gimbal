@@ -1,0 +1,120 @@
+GIMBAL DESK - Windows app
+App and receiver speed update: December 1, 2026
+
+December 1 checks: updated receiver uploaded and verified on COM5. Speed saving,
+restart persistence, invalid-value rejection, and USB/Bluetooth replies passed
+with servo pulses off. Existing travel limits were preserved. 32 desktop tests,
+the motion/settings native tests, and the packaged demo workflow passed.
+The 1280x830 demo comparison measured about 7 FPS before and 21 FPS after;
+CPU use fell from about 95% to 21% of one core. Actual rates depend on load.
+
+1. Double-click GimbalDesk.exe. No installation or MATLAB/Octave is needed.
+2. Without the boards, click Demo mode to try the viewer and controls.
+3. Both boards were updated and flash-verified on November 30. For future
+   uploads, use BOTH sketches from MPU9250_Head_Gimbal.zip with their .h files.
+4. Power the receiver and headset. Leave Receiver set to Bluetooth.
+   The app automatically connects to C3-Gimbal-RX. The headset keeps its own
+   Bluetooth link to the receiver. No bridge or Windows pairing step is needed.
+   USB cables may supply power, but Bluetooth mode does not use USB data.
+   You can unplug USB once the boards have their normal separate power supplies.
+5. Open Head setup, choose Calibrate head movement, and capture each pose:
+   straight, left, right, up, down. The poses define full servo travel.
+6. Look in your intended forward direction and press Recenter & track,
+   or press the headset's GPIO3 button. Each headset press defines a NEW
+   forward direction and resumes tracking. It no longer toggles pause.
+
+Manual tab
+- Jog pan or tilt by 1, 5, or 10 degrees.
+- Edit minimum, center, and maximum, then Save travel limits.
+- To try pan 185: select Pan maximum, choose step 5, click +, then Save.
+  Jogging can now reach the new endpoint. Changing the field alone does not
+  move the servo. Limits remain saved on the receiver after power-off.
+- Manual movement pauses head tracking. Recenter to resume.
+- Servo speed: enter 5-100 degrees/second, then Save speed. The saved value
+  applies to both pan and tilt in manual and head-tracking modes. Default: 35.
+  It is remembered by the receiver after power-off. Saving speed does not
+  move, recenter, or enable the servos. Reducing speed decelerates gently.
+  This setting needs the December 1 receiver firmware; no headset update is needed.
+  Speed is a movement limit, not a motor-current limit or a brownout fix.
+- Hold pauses movement. Release pulses turns off the servo control pulses.
+- Minimum < center < maximum. Allowed envelope: -90 to 270 nominal degrees.
+  Defaults: pan 0/90/180, tilt -90/90/270. Use small endpoint changes.
+
+Slower motion and roll rejection - November 30 (speed adjustable December 1)
+- Commands default to 35 nominal degrees/second with gentler starts/stops.
+  Fine pulse-width steps reduce whole-degree stepping. This is not a current limit.
+- On a receiver restart, pulses stay OFF until explicit recenter or manual motion.
+  Initial reattachment cannot know the physical shaft position after power loss.
+- The selected mounting axes are applied before calculating pan/tilt so head
+  roll does not steer the camera. Repeat the five-position calibration afterward.
+- Saved servo limits and head settings are preserved.
+- Power cycling under servo load still needs a converter/wiring/mechanical check.
+- A subsequent November 30 tracking test confirmed a receiver brownout reset.
+  Bluetooth reconnected; pulses correctly stayed off. Fix the power drop before
+  trying to resume repeatedly. This event was not an accelerometer reset.
+
+Head setup tab
+- Map yaw, pitch, or roll to pan/tilt; choose different axes.
+- Reverse changes direction; Save axes and head limits applies your edits.
+- Calibration can automatically detect the axes and directions.
+- Head angles set the comfortable head motion needed to reach full travel.
+  Servo limits set the gimbal's endpoints. They are separate settings.
+
+Headset button wiring: external momentary switch from GPIO3 to GND.
+Do not use BOOT or RESET as the recenter switch. Allow about 3 seconds of
+stable IMU readings after startup. Every valid press captures your current
+orientation, moves to the saved servo centers, and resumes head tracking.
+Saved axis mapping and travel limits are preserved.
+
+Anti-jitter update
+- Head tracking smooths small changes and holds the last command inside a small
+  threshold. Large movements respond faster; slow deliberate movement still works.
+- Recenter clears the filter history. Manual jog and endpoint controls still
+  respond directly, and the IMU plots continue to show raw orientation data.
+- This update is in the headset firmware; the app and receiver are compatible.
+- If the servo still twitches after clicking Hold, check its power, mounting,
+  and servo mechanism. Fixed commands cannot prevent all hardware hunting.
+
+Smoother display - December 1
+- The display targets up to 30 frames/second. Static grids/labels and the
+  model's geometry are cached to reduce drawing time and keep controls responsive.
+- The camera model blends received positions for at most 100 milliseconds.
+  Numbers and graphs show actual received data. This visual smoothing never
+  sends commands or changes physical servo speed. Bluetooth data still arrives
+  at 10 samples/second; extra display frames are not extra sensor measurements.
+- Graphs show seconds relative to the latest sample (0), over a 15-second window.
+- Missing/released positions hide the moving camera model immediately.
+
+The 3D view depicts commanded servo position, not measured shaft position.
+Demo is simulated; it does not open or send commands to a board. Closing
+the app leaves autonomous head tracking running. Closing during a calibration
+requests cancellation. On a connection interruption the app reconnects and reloads
+settings; it does not replay a previous movement command or auto-start tracking.
+
+Troubleshooting
+- If Bluetooth cannot find a receiver, check board power and PC Bluetooth,
+  close other Gimbal Desk copies, then click Connect / retry.
+- USB Auto or a named COM port provides an optional wired backup. Close Arduino
+  Serial Monitor and other viewers on that port before using USB mode.
+- If movement/settings controls remain unavailable, check the connection
+  message and install the matching receiver and headset firmware.
+- Head setup needs fresh headset data. Manual controls only need the receiver.
+- Both PC telemetry/control and headset tracking use independent BLE links.
+
+Earlier November 24 checks: 26 offline tests, firmware compilation/upload to both verified boards,
+simulated GUI controls, live Bluetooth IMU and settings replies, and PC reconnect.
+Saved servo travel and head mapping were read back successfully over Bluetooth.
+The November 24 anti-jitter firmware was also uploaded to the headset and checked with live
+stationary telemetry. In 20-second samples, pan command changes fell from 215
+to 4 and tilt changes from 56 to 0. These are commanded values, not measured
+shaft motion. The test recentered the gimbal; press the headset button after
+putting it on to define your forward direction again.
+
+Source and reproducible build instructions: ../desktop/README.txt
+November 30 update: both sketches compiled; six native firmware test suites and
+17 desktop protocol/controller tests passed. Both boards were uploaded and
+flash-verified. Saved settings, live IMU data and the headset Bluetooth link
+were checked; servo pulses remained off. A later user tracking test captured a
+receiver brownout (reset reason 9). Shaft motion/current were not measured, and
+the specific component causing the voltage drop has not yet been isolated.
+Firmware wiring and setup: ../HEAD_MPU9250.md (also in the firmware ZIP).
